@@ -1,3 +1,5 @@
+/* Movie Watchlist - simple styles */
+
 * {
   box-sizing: border-box;
 }
@@ -5,14 +7,14 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color:white;
-  color: darkgray;
+  background-color: white;
+  color: #333;
   line-height: 1.5;
 }
 
 /* Header */
 .site-header {
-  background-color: navyblue;
+  background-color: navy;
   color: white;
   text-align: center;
   padding: 20px;
@@ -21,7 +23,6 @@ body {
 .site-header h1 {
   margin: 0;
   font-size: 28px;
-  color: black;
 }
 
 /* Main content */
@@ -48,14 +49,36 @@ main {
 }
 
 .tab:hover {
-  background-color: white;
+  background-color: #eee;
 }
 
-/* Active tab  */
+/* Active tab (script.js adds this class) */
 .tab.active {
-  background-color: navyblue;
+  background-color: navy;
   color: white;
-  border-color: navyblue;
+  border-color: navy;
+}
+
+/* Movie list (script.js creates this) */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.movie {
+  background-color: white;
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.movie h3 {
+  margin: 0;
+}
+
+.movie p {
+  margin: 4px 0 10px;
 }
 
 /* Add movie form */
@@ -64,6 +87,7 @@ main {
   padding: 20px;
   border-radius: 6px;
   border: 1px solid gray;
+  margin-top: 20px;
 }
 
 .addmovie-section h2 {
@@ -110,9 +134,8 @@ select:focus {
   background-color: #2980b9;
 }
 
-/* Error message under the form */
+/* Message under the form (script.js sets the color) */
 .form-message {
-  color: red;
   font-size: 14px;
   margin-bottom: 0;
 }
