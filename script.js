@@ -97,3 +97,25 @@ form.addEventListener("submit", (event) => {
     message.textContent = "Please fill in all required fields.";
     return;
   }
+
+   // Rating 1 to 5
+  const rating = Number(ratingText);
+  if (ratingText !== "" && (rating < 1 || rating > 5)) {
+    message.style.color = "red";
+    message.textContent = "Rating must be between 1 and 5.";
+    return;
+  }
+
+  movies.push({ title, genre, year, rating, watched: false });
+
+  form.reset();
+  message.style.color = "green";
+  message.textContent = title + " was added to your watchlist.";
+
+  currentTab = "to-watch";
+  showMovies();
+});
+
+// Start with an empty message and draw the list
+message.textContent = "";
+showMovies();
