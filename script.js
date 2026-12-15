@@ -65,3 +65,35 @@ list.append(item);
     list.append(empty);
   }
 }
+
+// Nothing to show?
+  if (list.children.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "No movies here yet.";
+    list.append(empty);
+  }
+}
+
+// Switch tabs
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    currentTab = tab.dataset.tab;
+    showMovies();
+  });
+});
+
+// Add a new movie
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  const genre = document.getElementById("genre").value;
+  const year = Number(document.getElementById("year").value);
+  const ratingText = document.getElementById("rating").value;
+
+  // Title, genre and year are required
+  if (title === "" || genre === "" || !year) {
+    message.style.color = "red";
+    message.textContent = "Please fill in all required fields.";
+    return;
+  }
