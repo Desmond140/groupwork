@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color:white;
+  color: darkgray;
+  line-height: 1.5;
+}
+
+/* Header */
+.site-header {
+  background-color: navyblue;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: black;
+}
+
+/* Main content */
+main {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+/* Tabs */
+.navigation-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid lightgray;
+  background-color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background-color: white;
+}
+
+/* Active tab  */
+.tab.active {
+  background-color: navyblue;
+  color: white;
+  border-color: navyblue;
+}
+
+/* Add movie form */
+.addmovie-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid gray;
+}
+
+.addmovie-section h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid lightgray;
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #3498db;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #3498db;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #2980b9;
+}
+
+/* Error message under the form */
+.form-message {
+  color: red;
+  font-size: 14px;
+  margin-bottom: 0;
+}
