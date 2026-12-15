@@ -18,3 +18,50 @@ const message = document.getElementById("form-message");
 const list = document.createElement("ul");
 list.id = "movie-list";
 document.querySelector(".navigation-tabs").after(list);
+
+
+// Show the movies for the current tab
+function showMovies() {
+  list.innerHTML = "";
+
+  // Highlight the active tab
+  tabs.forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.tab === currentTab);
+  });
+
+  movies.forEach((movie) => {
+    // Skip movies that belong to the other tab
+    if (movie.watched !== (currentTab === "watched")) return;
+const item = document.createElement("li");
+item.classList.add("movie");
+
+const title = document.createElement("h3");
+title.textContent = movie.title;
+
+const details = document.createElement("p");
+details.textContent = movie.genre + " | " + movie.year;
+if (movie.rating) {
+  details.textContent += " | Rating: " + movie.rating;
+}
+
+const button = document.createElement("button");
+button.type = "button";
+button.classList.add("btn", "btn-primary");
+button.textContent = movie.watched ? "Move back to watch list" : "Mark as watched";
+button.addEventListener("click", () => {
+  movie.watched = !movie.watched;
+  showMovies();
+});
+
+item.append(title, details, button);
+list.append(item);
+
+  });
+
+  // Nothing to show?
+  if (list.children.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "No movies here yet.";
+    list.append(empty);
+  }
+}
