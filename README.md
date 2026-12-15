@@ -3,7 +3,7 @@ Project: Movie watchlist
 
 Members
 Desmond Francis (group lead)
-Perpetual
-Winfred
+Perpetual Mureithi
+Winfred Siili
 Janice Wanjau
 Evans Gacheru 
