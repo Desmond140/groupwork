@@ -66,14 +66,6 @@ list.append(item);
   }
 }
 
-// Nothing to show?
-  if (list.children.length === 0) {
-    const empty = document.createElement("li");
-    empty.textContent = "No movies here yet.";
-    list.append(empty);
-  }
-}
-
 // Switch tabs
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
